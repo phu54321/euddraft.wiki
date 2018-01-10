@@ -1,4 +1,6 @@
-  * [[Home]]
+* [[Home]]
+
+- Creating chess
   * [[01. Introduction]]
   * [[02. Initial setup]]
   * [[03. Placing pieces]]
@@ -9,4 +11,7 @@
   * [[08. Moving pawn, Splitting script]]
   * [[09. Knight and Bishops]]
   * [[10. King, Queen, Rook]]
+
+- Appendixes
   * [[9A. Appendix - Two-complement system]]
+
