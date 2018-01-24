@@ -11,7 +11,8 @@
     - [[08. Moving pawn, Splitting script]]
     - [[09. Knight and Bishops]]
     - [[10. King, Queen, Rook]]
-    - [[11. Structs]]
+    - [[11. Objects]]
+    - [[12. Castling and En passant]]
 
 * Appendixes
     - [[9A. Appendix - Two-complement system]]
