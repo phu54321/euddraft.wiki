@@ -1,0 +1,14 @@
+import piece;
+
+const array = EUDArray(64);
+
+function tile(x, y): piece.Piece {
+    return array[8 * y + x];
+}
+
+function setTile(x, y, newVal: piece.Piece) {
+    if (array[8 * y + x]) {
+        piece.Piece.free(array[8 * y + x]);
+    }
+    array[8 * y + x] = newVal;
+}

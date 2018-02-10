@@ -1,0 +1,6 @@
+[main]
+input: basemap.scx
+output: chess.scx
+
+[main.eps]
+[eudTurbo]

@@ -1,0 +1,100 @@
+import piece;
+import tile;
+import selection as sel;
+import pieceRule.pawn;
+import pieceRule.knight;
+import pieceRule.bishop;
+import pieceRule.king;
+import pieceRule.queen;
+import pieceRule.rook;
+
+function onPluginStart() {
+    piece.placePiece(0, 0, $U("Rook"),   $P7);
+    piece.placePiece(1, 0, $U("Knight"), $P7);
+    piece.placePiece(2, 0, $U("Bishop"), $P7);
+    piece.placePiece(3, 0, $U("King"),   $P7);
+    piece.placePiece(4, 0, $U("Queen"),  $P7);
+    piece.placePiece(5, 0, $U("Bishop"), $P7);
+    piece.placePiece(6, 0, $U("Knight"), $P7);
+    piece.placePiece(7, 0, $U("Rook"),   $P7);
+    piece.placePiece(0, 1, $U("Pawn"),   $P7);
+    piece.placePiece(1, 1, $U("Pawn"),   $P7);
+    piece.placePiece(2, 1, $U("Pawn"),   $P7);
+    piece.placePiece(3, 1, $U("Pawn"),   $P7);
+    piece.placePiece(4, 1, $U("Pawn"),   $P7);
+    piece.placePiece(5, 1, $U("Pawn"),   $P7);
+    piece.placePiece(6, 1, $U("Pawn"),   $P7);
+    piece.placePiece(7, 1, $U("Pawn"),   $P7);
+    piece.placePiece(0, 7, $U("Rook"),   $P8);
+    piece.placePiece(1, 7, $U("Knight"), $P8);
+    piece.placePiece(2, 7, $U("Bishop"), $P8);
+    piece.placePiece(3, 7, $U("King"),   $P8);
+    piece.placePiece(4, 7, $U("Queen"),  $P8);
+    piece.placePiece(5, 7, $U("Bishop"), $P8);
+    piece.placePiece(6, 7, $U("Knight"), $P8);
+    piece.placePiece(7, 7, $U("Rook"),   $P8);
+    piece.placePiece(0, 6, $U("Pawn"),   $P8);
+    piece.placePiece(1, 6, $U("Pawn"),   $P8);
+    piece.placePiece(2, 6, $U("Pawn"),   $P8);
+    piece.placePiece(3, 6, $U("Pawn"),   $P8);
+    piece.placePiece(4, 6, $U("Pawn"),   $P8);
+    piece.placePiece(5, 6, $U("Pawn"),   $P8);
+    piece.placePiece(6, 6, $U("Pawn"),   $P8);
+    piece.placePiece(7, 6, $U("Pawn"),   $P8);
+}
+
+
+var beforeUnitPlayer, beforeUnitType;
+var beforeUnitX, beforeUnitY = -1, -1;
+var currentTurn = 1;  // New
+
+function afterTriggerExec() {
+    const unitType, selX, selY = sel.getSelectedUnit();
+    if (unitType != -1) {
+        if(unitType == $U('Zerg Scourge')) {
+            piece.removePiece(selX, selY);
+            piece.placePiece(selX, selY, beforeUnitType, beforeUnitPlayer);
+            piece.removePiece(beforeUnitX, beforeUnitY);
+            RemoveUnit('Zerg Scourge', Force3);
+
+            // Special rule for castling
+            if(beforeUnitType == $U('King') && beforeUnitY == selY) {
+                const deltaX = selX - beforeUnitX;  // X change of the king piece.
+                if(deltaX == -2 || deltaX == 2) {  // Castling was performed.
+                    // Also move rook.
+                    const rookBeforeX = (deltaX == -2) ? 0 : 7;
+                    const rookAfterX = selX + ((deltaX == -2) ? 1 : -1);
+                    piece.removePiece(rookBeforeX, selY);
+                    piece.placePiece(rookAfterX, selY, $U('Rook'), beforeUnitPlayer);
+                    tile.tile(rookAfterX, selY).lastMovedTurn = currentTurn;
+
+                }
+            }
+
+            tile.tile(selX, selY).lastMovedTurn = currentTurn;
+            currentTurn++;
+
+            beforeUnitX = -1;
+            beforeUnitY = -1;
+        }
+        else if(beforeUnitX != selX || beforeUnitY != selY) {
+            const tileVal = tile.tile(selX, selY);
+            beforeUnitPlayer = tileVal.player;
+            beforeUnitType = tileVal.unitType;
+            beforeUnitX = selX;
+            beforeUnitY = selY;
+            RemoveUnit("Zerg Scourge", Force3);
+
+            if (unitType == $U("Pawn")) pawn.getPossibleDestination(beforeUnitPlayer, selX, selY);
+            else if(unitType == $U("Knight")) knight.getPossibleDestination(beforeUnitPlayer, selX, selY);
+            else if(unitType == $U("Bishop")) bishop.getPossibleDestination(beforeUnitPlayer, selX, selY);
+            else if(unitType == $U("King")) king.getPossibleDestination(beforeUnitPlayer, selX, selY);
+            else if(unitType == $U("Queen")) queen.getPossibleDestination(beforeUnitPlayer, selX, selY);
+            else if(unitType == $U("Rook")) rook.getPossibleDestination(beforeUnitPlayer, selX, selY);
+        }
+    }
+    else {
+        RemoveUnit("Zerg Scourge", Force3);
+    }
+    SetInvincibility(Enable, "(any unit)", AllPlayers, 'Anywhere');
+}

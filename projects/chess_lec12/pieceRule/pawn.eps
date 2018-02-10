@@ -1,0 +1,33 @@
+import tile;
+import loc;
+import pieceRule.common;
+
+function getPossibleDestination(player, x, y) {
+    var opponentPlayer, yStart, dy;
+    if (player == $P7) {
+        opponentPlayer = $P8;
+        yStart = 1;
+        dy = 1;
+    }
+    else {
+        opponentPlayer = $P7;
+        yStart = 6;
+        dy = -1;
+    }
+
+    if (y + dy && y + dy < 8) {
+        if (tile.tile(x, y + dy) == 0) common.placeScourge(player, x, y + dy);
+
+        if (y == yStart && tile.tile(x, y + dy) == 0 && tile.tile(x, y + 2 * dy) == 0) {
+            common.placeScourge(player, x, y + 2 * dy);
+        }
+
+        if (x > 0 && common.isTileOwnedBy(x - 1, y + dy, opponentPlayer)) {
+            common.placeScourge(player, x - 1, y + dy);
+        }
+
+        if (x < 7 && common.isTileOwnedBy(x + 1, y + dy, opponentPlayer)) {
+            common.placeScourge(player, x + 1, y + dy);
+        }
+    }
+}

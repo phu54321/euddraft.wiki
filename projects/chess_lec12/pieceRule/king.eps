@@ -1,0 +1,32 @@
+import tile;
+import loc;
+import pieceRule.common;
+
+function getPossibleDestination(player, x, y) {
+    const dxTable = [-1, 0, 1, -1, 1, -1, 0, 1];
+    const dyTable = [-1, -1, -1, 0, 0, 1, 1, 1];
+    for(var direction = 0 ; direction < 8 ; direction++) {
+        const dx, dy = dxTable[direction], dyTable[direction];
+        if (common.canPieceGoTo(player, x + dx, y + dy)) {
+            common.placeScourge(player, x + dx, y + dy);
+        }
+    }
+
+    const kingPiece = tile.tile(x, y);
+    if (kingPiece.lastMovedTurn == 0) {
+        const dxTable2 = [-1, 1];  // dx
+        const rookXTable = [0, 7];  //  corresponding rook's expected column.
+        for(var i = 0 ; i < 2 ; i++) {
+            const dx = dxTable2[i];
+            for(var x1 = x + dx ; x1 < 8 ; x1 += dx) {
+                const piece = tile.tile(x1, y);
+                if(piece) {
+                    if(x1 == rookXTable[i] && piece.unitType == $U('Rook') && piece.player == player && piece.lastMovedTurn == 0) {
+                        common.placeScourge(player, x + dx * 2, y);
+                    }
+                    else break;
+                }
+            }
+        }
+    }
+}

@@ -1,0 +1,25 @@
+object Piece {
+    var unitType;
+    var player;
+    var lastMovedTurn;
+};
+
+import loc;
+import tile;
+
+function placePiece(x, y, unitType, player) {
+    loc.move1x1Loc(x, y);
+    CreateUnit(1, unitType, '1x1', player);
+
+    const piece = Piece.alloc();
+    piece.player = player;
+    piece.unitType = unitType;
+    piece.lastMovedTurn = 0;
+    tile.setTile(x, y, piece);
+}
+
+function removePiece(x, y) {
+    loc.move1x1Loc(x, y);
+    RemoveUnitAt(All, '(men)', '1x1', AllPlayers);
+    tile.setTile(x, y, 0);
+}
