@@ -11,7 +11,7 @@ excluded_dirs = [
 
 
 def package_zip(dirname):
-    ofname = "%s.zip" % dirname
+    ofname = "../lectures/%s.zip" % dirname
     with zipfile.ZipFile(ofname, 'w', zipfile.ZIP_DEFLATED) as zipf:
         os.chdir(dirname)
         for root, dirs, files in os.walk('.'):
@@ -22,7 +22,7 @@ def package_zip(dirname):
         os.chdir('..')
 
 
-os.chdir('lectures')
+os.chdir('projects')
 for dirname in os.listdir('.'):
     if os.path.isdir(dirname):
         print("Packaging %s" % dirname)
