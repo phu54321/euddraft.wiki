@@ -1,0 +1,14 @@
+import tile;
+import loc;
+import pieceRule.common;
+
+function getPossibleKnightDestination(player, x, y) {
+    if (common.canPieceGoTo(player, x + 1, y + 2)) common.placeScourge(player, x + 1, y + 2);
+    if (common.canPieceGoTo(player, x + 1, y - 2)) common.placeScourge(player, x + 1, y - 2);
+    if (common.canPieceGoTo(player, x - 1, y + 2)) common.placeScourge(player, x - 1, y + 2);
+    if (common.canPieceGoTo(player, x - 1, y - 2)) common.placeScourge(player, x - 1, y - 2);
+    if (common.canPieceGoTo(player, x + 2, y + 1)) common.placeScourge(player, x + 2, y + 1);
+    if (common.canPieceGoTo(player, x + 2, y - 1)) common.placeScourge(player, x + 2, y - 1);
+    if (common.canPieceGoTo(player, x - 2, y + 1)) common.placeScourge(player, x - 2, y + 1);
+    if (common.canPieceGoTo(player, x - 2, y - 1)) common.placeScourge(player, x - 2, y - 1);
+}

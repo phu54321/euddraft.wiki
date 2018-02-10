@@ -1,0 +1,13 @@
+const array = EUDArray(64);
+
+function tile(x, y) {
+    return array[8 * y + x];
+}
+
+function setTile(x, y, newVal) {
+    array[8 * y + x] = newVal;
+}
+
+function getTileOccupiedPlayer(x, y) {
+    return tile(x, y) / 1000;
+}

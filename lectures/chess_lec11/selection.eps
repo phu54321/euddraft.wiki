@@ -1,0 +1,17 @@
+// Selected unit position
+function getSelectedUnit() {
+    const unitptr, unitepd = dwepdread_epd_safe(EPD(0x6284E8));
+    if (unitptr != 0) {
+        const unitpos = dwread_epd(unitepd + (0x028 / 4));
+        const unitX, unitY = dwbreak(unitpos)[[0, 1]];
+        // Convert raw coordinates to board cell position
+        const unitTileX = (unitX - 768) / 64;
+        const unitTileY = (unitY - 768) / 64;
+
+        const unitType = dwread_epd(unitepd + (0x064 / 4));
+        return unitType, unitTileX, unitTileY;
+    }
+    else {
+        return -1, -1, -1;
+    }
+}

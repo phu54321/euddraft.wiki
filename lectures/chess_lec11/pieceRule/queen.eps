@@ -1,0 +1,10 @@
+import tile;
+import loc;
+import pieceRule.common;
+
+
+function getPossibleDestination(player, x, y) {
+    const dxTable = [-1, -1, -1, 0, 1, 1, 1, 0];
+    const dyTable = [-1, 0, 1, 1, 1, 0, -1, -1];
+    common.getQRBPossibleDestination(dxTable, dyTable, 8, player, x, y);
+}

@@ -1,0 +1,25 @@
+import tile;
+import loc;
+import pieceRule.common;
+
+
+function getPossibleBishopDestination(player, x, y) {
+    const dxTable = [-1, -1, 1, 1];
+    const dyTable = [-1, 1, 1, -1];
+    var dx, dy;
+    for(var direction = 0 ; direction < 4 ; direction++) {
+        dx, dy = dxTable[direction], dyTable[direction];
+        var x1, y1 = x + dx, y + dy;
+
+        while(common.inBounds(x1, y1)) {
+            if(tile.tile(x1, y1) == 0) common.placeScourge(player, x1, y1);
+            else if(tile.getTileOccupiedPlayer(x1, y1) != player) {
+                common.placeScourge(player, x1, y1);
+                break;
+            }
+            else break;
+            x1 += dx;
+            y1 += dy;
+        }
+    }
+}

@@ -1,0 +1,98 @@
+// Basic tile getter & setter
+const array = EUDArray(64);
+
+function tile(x, y) {
+    return array[8 * y + x];
+}
+
+function setTile(x, y, newVal) {
+    array[8 * y + x] = newVal;
+}
+
+
+const loc1x1 = $L("1x1");  // Get location index of "1x1" location.
+
+/// Move 1x1 location to specific chess cell.
+/// 0 <= x,y <= 7
+
+function move1x1Loc(x, y) {
+    const x0 = 768 + x * 64;
+    const y0 = 768 + y * 64;
+    SetMemory(0x58DC60 + 20 * loc1x1 + 0x00, SetTo, x0);
+    SetMemory(0x58DC60 + 20 * loc1x1 + 0x04, SetTo, y0);
+    SetMemory(0x58DC60 + 20 * loc1x1 + 0x08, SetTo, x0 + 64);
+    SetMemory(0x58DC60 + 20 * loc1x1 + 0x0C, SetTo, y0 + 64);
+}
+
+
+function getNextGeneratedUnitPtr() {
+    return dwread_epd(EPD(0x628438));
+}
+
+function placePiece(x, y, unitType, player) {
+    move1x1Loc(x, y);
+    const unitPtr = getNextGeneratedUnitPtr();
+    const unitIndex = (unitPtr - 0x59CCA8) / 336;
+    CreateUnit(1, unitType, '1x1', player);
+    setTile(x, y, unitType + player * 1000 + unitIndex * 10000);
+}
+
+function getUnitPlace(index) {
+    for(var y = 0 ; y < 8 ; y++) {
+        for(var x = 0 ; x < 8 ; x++) {
+            if(tile(x, y) / 10000 == index) {
+                return x, y;
+            }
+        }
+    }
+}
+
+
+function onPluginStart() {
+    placePiece(0, 0, $U("Rook"),   $P7);
+    placePiece(1, 0, $U("Knight"), $P7);
+    placePiece(2, 0, $U("Bishop"), $P7);
+    placePiece(3, 0, $U("King"),   $P7);
+    placePiece(4, 0, $U("Queen"),  $P7);
+    placePiece(5, 0, $U("Bishop"), $P7);
+    placePiece(6, 0, $U("Knight"), $P7);
+    placePiece(7, 0, $U("Rook"),   $P7);
+    placePiece(0, 1, $U("Pawn"),   $P7);
+    placePiece(1, 1, $U("Pawn"),   $P7);
+    placePiece(2, 1, $U("Pawn"),   $P7);
+    placePiece(3, 1, $U("Pawn"),   $P7);
+    placePiece(4, 1, $U("Pawn"),   $P7);
+    placePiece(5, 1, $U("Pawn"),   $P7);
+    placePiece(6, 1, $U("Pawn"),   $P7);
+    placePiece(7, 1, $U("Pawn"),   $P7);
+    placePiece(0, 7, $U("Rook"),   $P8);
+    placePiece(1, 7, $U("Knight"), $P8);
+    placePiece(2, 7, $U("Bishop"), $P8);
+    placePiece(3, 7, $U("King"),   $P8);
+    placePiece(4, 7, $U("Queen"),  $P8);
+    placePiece(5, 7, $U("Bishop"), $P8);
+    placePiece(6, 7, $U("Knight"), $P8);
+    placePiece(7, 7, $U("Rook"),   $P8);
+    placePiece(0, 6, $U("Pawn"),   $P8);
+    placePiece(1, 6, $U("Pawn"),   $P8);
+    placePiece(2, 6, $U("Pawn"),   $P8);
+    placePiece(3, 6, $U("Pawn"),   $P8);
+    placePiece(4, 6, $U("Pawn"),   $P8);
+    placePiece(5, 6, $U("Pawn"),   $P8);
+    placePiece(6, 6, $U("Pawn"),   $P8);
+    placePiece(7, 6, $U("Pawn"),   $P8);
+}
+
+
+function afterTriggerExec() {
+    const selectedUnitPointer = dwread_epd_safe(EPD(0x6284E8));
+    if (selectedUnitPointer != 0) {
+        const selectedUnitIndex = (selectedUnitPointer - 0x59CCA8) / 336;
+        const x, y = getUnitPlace(selectedUnitIndex);
+        SetResources(AllPlayers, SetTo, x, Ore);
+        SetResources(AllPlayers, SetTo, y, Gas);
+    }
+    else {
+        SetResources(AllPlayers, SetTo, 10000, OreAndGas);
+    }
+}

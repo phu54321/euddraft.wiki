@@ -1,0 +1,19 @@
+import tile;
+import loc;
+
+function inBounds(x, y) {
+    return (x < 8 && y < 8) ? 1 : 0;
+}
+
+function canPieceGoTo(player, x, y) {
+    if(!inBounds(x, y)) return 0;
+    if (tile.tile(x, y) == 0 || tile.getTileOccupiedPlayer(x, y) != player) {
+        return 1;
+    }
+    else return 0;
+}
+
+function placeScourge(player, x, y) {
+    loc.move1x1Loc(x, y);
+    CreateUnit(1, 'Zerg Scourge', '1x1', player);
+}
