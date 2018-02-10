@@ -13,6 +13,7 @@
     - [[10. King, Queen, Rook]]
     - [[11. Objects]]
     - [[12. Castling and En passant]]
+    - [[13. Refactoring]]
 
 * Appendixes
     - [[9A. Appendix - Two-complement system]]
