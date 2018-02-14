@@ -1,6 +1,22 @@
 import tile;
 import loc;
+import main;  // Import main.eps to use currentTurn variable
 import pieceRule.common;
+
+/**
+ * Helper for en passant function.
+ */
+function canIssueEnpassant(player, x, y, dx) {
+    if(dx == -1 && x == 0) return false;
+    else if(dx == 1 && x == 7) return false;
+    const piece = tile.tile(x + dx, y);
+
+    return (
+        piece != 0 &&
+        piece.player != player &&
+        piece.lastMovedTurn == main.currentTurn - 1
+    ) ? true : false;
+}
 
 function getPossibleDestination(player, x, y) {
     var opponentPlayer, yStart, dy;
@@ -27,6 +43,18 @@ function getPossibleDestination(player, x, y) {
         }
 
         if (x < 7 && common.isTileOwnedBy(x + 1, y + dy, opponentPlayer)) {
+            common.placeScourge(player, x + 1, y + dy);
+        }
+    }
+
+    // En passant rule
+    var enPassantY = (player == $P7) ? 4 : 3;
+    if(y == enPassantY) {
+        if(canIssueEnpassant(player, x, y, -1)) {
+            common.placeScourge(player, x - 1, y + dy);
+        }
+
+        if(canIssueEnpassant(player, x, y, 1)) {
             common.placeScourge(player, x + 1, y + dy);
         }
     }
